@@ -1,0 +1,84 @@
+graph TB
+    subgraph AI["AI ASSISTANT LAYER"]
+        Claude["Claude Desktop<br/>claude_desktop_config.json"]
+        Cursor["Cursor<br/>MCP Settings"]
+        Copilot["GitHub Copilot<br/>Extension Config"]
+        Zed["Zed Editor<br/>MCP Config"]
+    end
+
+    subgraph MCP["MCP SERVER CORE"]
+        McpServer["McpServer<br/>name: figma-to-github-mcp<br/>version: 1.0.0"]
+        Transport["StdioServerTransport<br/>stdin/stdout<br/>JSON-RPC"]
+        Registry["Tool Registry<br/>9 tools<br/>dynamic discovery"]
+    end
+
+    subgraph Tools["TOOL HANDLER LAYER"]
+        subgraph FigmaTools["Figma Tools<br/>figma-tools.ts"]
+            FT1["get_figma_design"]
+            FT2["parse_figma_url"]
+            FT3["download_figma_assets"]
+        end
+        
+        subgraph GitHubTools["GitHub Tools<br/>github-tools.ts"]
+            GT0["check_auth"]
+            GT1["check_github_auth"]
+            GT2["create_conventional_commits"]
+            GT3["create_github_repo"]
+            GT4["push_to_github_repo"]
+            GT5["create_github_pr"]
+        end
+        
+        subgraph ValidationTools["Validation Tools<br/>validation-tools.ts"]
+            VT1["validate_typescript"]
+        end
+    end
+
+    subgraph Clients["CLIENT LAYER"]
+        FigmaClient["Figma Client<br/>lib/clients/figma/client.ts<br/>HTTP + Auth + Rate Limit"]
+        GitHubClient["GitHub Client<br/>lib/clients/github/client.ts<br/>HTTP + Auth + Rate Limit"]
+        ValidationClient["Validation Client<br/>lib/validation.ts<br/>TypeScript Compiler API"]
+    end
+
+    subgraph APIs["EXTERNAL API LAYER"]
+        FigmaAPI["Figma API<br/>api.figma.com<br/>GET /files<br/>GET /nodes<br/>GET /images"]
+        GitHubAPI["GitHub API<br/>api.github.com<br/>POST /repos<br/>POST /pulls<br/>POST /git/trees"]
+        TSCompiler["TypeScript Compiler<br/>Built-in Node Module<br/>ts.transpileModule"]
+    end
+
+    Claude --> Transport
+    Cursor --> Transport
+    Copilot --> Transport
+    Zed --> Transport
+    
+    Transport --> McpServer
+    McpServer --> Registry
+    
+    Registry --> FT1
+    Registry --> FT2
+    Registry --> FT3
+    Registry --> GT0
+    Registry --> GT1
+    Registry --> GT2
+    Registry --> GT3
+    Registry --> GT4
+    Registry --> VT1
+    
+    FT1 --> FigmaClient
+    FT2 --> FigmaClient
+    FT3 --> FigmaClient
+    GT0 --> GitHubClient
+    GT1 --> GitHubClient
+    GT2 --> GitHubClient
+    GT3 --> GitHubClient
+    GT4 --> GitHubClient
+    VT1 --> ValidationClient
+    
+    FigmaClient --> FigmaAPI
+    GitHubClient --> GitHubAPI
+    ValidationClient --> TSCompiler
+
+    style AI fill:#e1f5ff
+    style MCP fill:#fff3e0
+    style Tools fill:#f3e5f5
+    style Clients fill:#e8f5e9
+    style APIs fill:#fce4ec

@@ -1,103 +1,167 @@
-import Image from "next/image";
+﻿/**
+ * MCP Server Information Page
+ *
+ * Shows information about the MCP server and connection instructions.
+ * This replaces the conversion form since we removed web API functionality.
+ */
+
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="container mx-auto py-8 px-4 max-w-4xl">
+      <div className="mb-8 text-center">
+        <h1 className="text-3xl font-bold mb-2">Figma-to-GitHub MCP Server</h1>
+        <p className="text-lg text-muted-foreground">
+          Model Context Protocol server for AI assistants
+        </p>
+        <div className="flex justify-center gap-2 mt-4">
+          <Badge variant="secondary">MCP v1.19.1</Badge>
+          <Badge variant="outline">Stdio Transport</Badge>
+          <Badge variant="outline">9 Tools</Badge>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </div>
+
+      {/* Server Status */}
+      <Alert className="mb-6">
+        <AlertDescription className="flex items-center gap-2">
+          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+          <strong>Server Status:</strong> Ready for AI assistant connections via stdio transport.
+        </AlertDescription>
+      </Alert>
+
+      {/* Available Tools */}
+      <Card className="mb-6">
+        <CardHeader>
+          <CardTitle>Available MCP Tools</CardTitle>
+          <CardDescription>
+            These tools are available to AI assistants like Claude Desktop, Cursor, and Zed Editor
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-4 md:grid-cols-2">
+            {/* Figma Tools */}
+            <div className="space-y-2">
+              <h3 className="font-semibold text-sm text-blue-600">Figma Tools (2)</h3>
+              <div className="space-y-1 text-sm">
+                <div className="flex justify-between">
+                  <code className="bg-muted px-2 py-1 rounded text-xs">get_figma_design</code>
+                  <span className="text-muted-foreground">Fetch design data</span>
+                </div>
+                <div className="flex justify-between">
+                  <code className="bg-muted px-2 py-1 rounded text-xs">download_figma_assets</code>
+                  <span className="text-muted-foreground">Download assets</span>
+                </div>
+              </div>
+            </div>
+
+            {/* GitHub Tools */}
+            <div className="space-y-2">
+              <h3 className="font-semibold text-sm text-green-600">GitHub Tools (6)</h3>
+              <div className="space-y-1 text-sm">
+                <div className="flex justify-between">
+                  <code className="bg-muted px-2 py-1 rounded text-xs">check_auth</code>
+                  <span className="text-muted-foreground">Check auth (both)</span>
+                </div>
+                <div className="flex justify-between">
+                  <code className="bg-muted px-2 py-1 rounded text-xs">check_github_auth</code>
+                  <span className="text-muted-foreground">Verify GitHub</span>
+                </div>
+                <div className="flex justify-between">
+                  <code className="bg-muted px-2 py-1 rounded text-xs">
+                    create_conventional_commits
+                  </code>
+                  <span className="text-muted-foreground">Auto-commit (CC)</span>
+                </div>
+                <div className="flex justify-between">
+                  <code className="bg-muted px-2 py-1 rounded text-xs">create_github_pr</code>
+                  <span className="text-muted-foreground">Create PRs</span>
+                </div>
+                <div className="flex justify-between">
+                  <code className="bg-muted px-2 py-1 rounded text-xs">create_github_repo</code>
+                  <span className="text-muted-foreground">Create repos</span>
+                </div>
+                <div className="flex justify-between">
+                  <code className="bg-muted px-2 py-1 rounded text-xs">push_to_github_repo</code>
+                  <span className="text-muted-foreground">Push files</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Validation Tools */}
+            <div className="space-y-2">
+              <h3 className="font-semibold text-sm text-purple-600">Validation Tools (1)</h3>
+              <div className="space-y-1 text-sm">
+                <div className="flex justify-between">
+                  <code className="bg-muted px-2 py-1 rounded text-xs">validate_typescript</code>
+                  <span className="text-muted-foreground">Check syntax</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Quick Setup */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Quick Setup</CardTitle>
+          <CardDescription>Connect Claude Desktop to this MCP server</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div>
+            <h3 className="font-semibold mb-2">1. Start MCP Server</h3>
+            <code className="block bg-muted p-2 rounded text-sm">npm run mcp</code>
+          </div>
+
+          <div>
+            <h3 className="font-semibold mb-2">2. Configure Claude Desktop</h3>
+            <p className="text-sm text-muted-foreground mb-2">
+              Edit: <code>%APPDATA%\Claude\claude_desktop_config.json</code>
+            </p>
+            <pre className="bg-muted p-3 rounded text-xs overflow-x-auto">
+              {JSON.stringify(
+                {
+                  mcpServers: {
+                    'figma-to-github': {
+                      command: 'npm',
+                      args: ['run', 'mcp'],
+                      cwd: 'C:/Users/soham/Videos/figma-to-github',
+                      env: {
+                        FIGMA_TOKEN: 'figd_your_token',
+                        GITHUB_TOKEN: 'ghp_your_token',
+                      },
+                    },
+                  },
+                },
+                null,
+                2
+              )}
+            </pre>
+          </div>
+
+          <div>
+            <h3 className="font-semibold mb-2">3. Test Connection</h3>
+            <p className="text-sm text-muted-foreground">
+              Ask Claude: &quot;Check my GitHub authentication status&quot;
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Footer */}
+      <div className="mt-8 text-center text-sm text-muted-foreground">
+        <p>
+          <strong>Transport:</strong> stdio (NOT HTTP/SSE) •<strong> Protocol:</strong> JSON-RPC •
+          <strong> Version:</strong> MCP v1.19.1
+        </p>
+        <p className="mt-2">
+          This server provides tools to AI assistants. The AI assistant handles all LLM
+          interactions.
+        </p>
+      </div>
     </div>
   );
 }

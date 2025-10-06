@@ -1,0 +1,55 @@
+sequenceDiagram
+    participant AI as AI Assistant<br/>(Claude/Cursor/Copilot)
+    participant MCP as MCP Server<br/>(stdio transport)
+    participant FT as Figma Tools
+    participant GT as GitHub Tools
+    participant FA as Figma API
+    participant GA as GitHub API
+
+    Note over AI,MCP: Phase 1: Tool Discovery
+    AI->>MCP: 1. List available tools
+    MCP-->>AI: 2. 9 tools available
+
+    Note over AI,GA: Phase 2: Figma Design Extraction
+    AI->>MCP: 3. get_figma_design(fileKey, nodeIds)
+    MCP->>FT: 4. Route to Figma tool
+    FT->>FA: 5. HTTP GET /v1/files/{key}
+    FA-->>FT: 6. Design data (JSON)
+    FT-->>MCP: 7. Parsed component data
+    MCP-->>AI: 8. Component structure & styles
+
+    Note over AI,GA: Phase 3: Asset Download
+    AI->>MCP: 9. download_figma_assets(fileKey, nodes)
+    MCP->>FT: 10. Route to Figma tool
+    FT->>FA: 11. Request image URLs
+    FA-->>FT: 12. Image URLs
+    FT->>FT: 13. Download PNG/SVG to filesystem
+    FT-->>MCP: 14. Local file paths
+    MCP-->>AI: 15. Asset download complete
+
+    Note over AI,GA: Phase 4: Repository Creation
+    AI->>MCP: 16. create_github_repo(name, files)
+    MCP->>GT: 17. Route to GitHub tool
+    GT->>GA: 18. POST /user/repos
+    GA-->>GT: 19. Repository created
+    GT-->>MCP: 20. Repo URL & metadata
+    MCP-->>AI: 21. Success with repo URL
+
+    Note over AI,GA: Phase 5: Conventional Commits (Optional)
+    AI->>MCP: 22. create_conventional_commits(repoPath)
+    MCP->>GT: 23. Route to GitHub tool
+    GT->>GT: 24. Analyze staged files
+    GT->>GT: 25. Categorize & create commits
+    GT-->>MCP: 26. Commit summary
+    MCP-->>AI: 27. Commits created
+
+    Note over AI,GA: Phase 6: Code Push & PR
+    AI->>MCP: 28. push_to_github_repo(files, branch)
+    MCP->>GT: 29. Route to GitHub tool
+    GT->>GA: 30. Create branch
+    GT->>GA: 31. Create tree (atomic)
+    GT->>GA: 32. Create commit
+    GT->>GA: 33. Create pull request
+    GA-->>GT: 34. PR created
+    GT-->>MCP: 35. PR details
+    MCP-->>AI: 36. PR URL & number
